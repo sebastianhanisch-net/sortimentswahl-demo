@@ -180,7 +180,7 @@ def render_e4(ms: MSettings, a: dict):
     h4 = E.hand_h4()
     st.caption(f"**Handbeispiel H4 (von Hand nachrechenbar):** Erlöse 8, 5, 4, 2; Attraktivitäten 5, 1, 4, 3; Nichtkauf-Gewicht 7. Ohne Grenze ist die Menge {{1, 2, 3}} optimal ({h4['free'][1]} = {fmt(float(h4['free'][1]), 2)}), "
                f"eine Spitze der Erlösrangfolge. Mit höchstens 2 Artikeln ist {{1, 3}} optimal ({h4['two'][1]} = {fmt(float(h4['two'][1]), 2)}), die beste umsatzgeordnete Menge {{1, 2}} gibt nur {h4['ordered_two'][1]} = {fmt(float(h4['ordered_two'][1]), 2)}. "
-               f"Lehrbuchstufe (nur Kurzfassungen gelesen): ohne Zusatzbedingung sind umsatzgeordnete Mengen im MNL optimal; mit Obergrenze der Artikelzahl nicht notwendig.")
+               f"Bekannte Ergebnisse (zitiert nach Berbeglia und Joret, arXiv 1606.01371): Ohne Zusatzbedingung sind umsatzgeordnete Mengen im MNL optimal (Talluri und van Ryzin); mit Obergrenze der Artikelzahl nicht immer (Rusmevichientong u. a.).")
 
 
 def render_e5(ms: MSettings):

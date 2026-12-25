@@ -6,7 +6,7 @@ Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Mach
 
 ## Warum dieses Problem
 
-Wer Regalfläche plant, rechnet oft je Artikel: Wie viel bringt ein weiteres Facing? Das stimmt, solange die Artikel unabhängig sind. Fehlt ein Artikel im Regal, kauft ein Teil der Kundschaft aber einen anderen (Ausweichkauf, Kannibalisierung) oder gar nichts. Die Kernfrage: **Wann kostet es etwas, die Ausweichkäufe zu übersehen, und wann nichts?** Und dazu im ersten Reiter: Wie viel verliert eine Faustregel gegen das exakte Optimum, und braucht man überhaupt einen Löser?
+Eine naheliegende Planung der Regalfläche rechnet je Artikel: Wie viel bringt ein weiteres Facing? Das stimmt, solange die Artikel unabhängig sind. Fehlt ein Artikel im Regal, kauft ein Teil der Kundschaft aber einen anderen (Ausweichkauf, Kannibalisierung) oder gar nichts. Die Kernfrage: **Wann kostet es etwas, die Ausweichkäufe zu übersehen, und wann nichts?** Und dazu im ersten Reiter: Wie viel verliert eine Faustregel gegen das exakte Optimum, und braucht man überhaupt einen Löser?
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -36,7 +36,7 @@ Der Plan (Vormessung, Nachprüfung) wurde nicht übernommen, sondern mit eigenem
 - **Planung, die Ausweichkäufe übersieht** (Reiter 2): Jeder Artikel wird einzeln „im Einzelexperiment“ gegen den Ausgangsplan bewertet (was er selbst verkauft, ohne die Käufe zu zählen, die er anderen wegnimmt), danach exakte DP über diese Tabellen. Dazu **nachkalibriert** (dasselbe um den jeweils neuen Plan, höchstens 10 Runden).
 - **Falsche Annahmen** (Abschnitt E5): Planen mit falsch geschätztem β, falschem Nichtkauf-Gewicht, geglätteten Margen oder (n = 8, Aufzählung) mit einem einzelnen MNL für eine Kundschaft aus zwei Geschmacksgruppen; bewertet unter der wahren Welt.
 - **Simulation einzelner Wahlen** als Gegenprobe der Formel; **Vollaufzählung** auf kleinen Instanzen (Knopf in der App).
-- **Zufall:** SplitMix64 mit `decimal`-gerechnetem exp und pow, damit gefrorene Dateien auf jeder Plattform dieselben Zahlen ergeben sollen (neu gerechnet nur unter Windows; die Prüfung auf Linux steht aus, siehe `BAUSTAND.md`).
+- **Zufall:** SplitMix64 mit `decimal`-gerechnetem exp und pow, damit gefrorene Dateien auf jeder Plattform dieselben Zahlen ergeben sollen (vollständig neu gerechnet nur unter Windows; Stichproben daraus rechnet die CI unter Linux nach, `tests/test_frozen.py`).
 
 ## Befunde (gemessen, keine Behauptungen)
 
@@ -62,10 +62,10 @@ Alle Zahlen sind **Modellannahmen einer erfundenen Filiale**; sie sind in `srt_t
 
 - **Alles erfunden:** Die Parameter (Margen, Attraktivitäten, β-Bereiche, Nichtkauf-Anteil, Obergrenze 5 Facings) sind Modellannahmen, gezogen aus festen Verteilungen. Ob die Größenordnungen der Verluste in einer realen Filiale gelten, ist nicht gemessen. Die Raumelastizität β ist **kein** Marktwert.
 - **Annahmen des Hauptbefunds:** Nichtkauf-Gewicht *v0* über *q0* im Gleichverteilungsplan mit reellen Facings *S/n* gesetzt (im ganzzahligen Ausgangsplan liegt der Nichtkauf-Anteil im Mittel nahe daran, in Einzelinstanzen etwas daneben), Marge und Anziehung unabhängig gezogen; bei anderer Kopplung ändern sich die Zahlen, auch die Zählung „umsatzgeordnet“.
-- **MNL ist starr:** Das Modell kennt keine Geschmacksunterschiede der Kundschaft (nur im Gegenfall n = 8 untersucht) und hat die bekannte Eigenschaft gleichmäßiger Substitution.
+- **MNL ist starr:** Das Modell kennt keine Geschmacksunterschiede der Kundschaft (nur im Gegenfall n = 8 untersucht) und unterstellt proportionale Substitution (Train, Kap. 3).
 - **Die Spanne der Zeilenmittel im Hauptraster streut auch durch die Stichprobe** (Standardfehler 0,2 bis 0,6 Punkte).
 - **Die „k besten“ in der Standardfassung (k = n) sind dasselbe wie „proportional“;** erst abgestimmt unterscheiden sie sich.
-- **Quellen nur auf Abstract-Stand.** Keine Quelle ist im Original gelesen: Eisend 2014 (Mittel 0,17 über 1268 Schätzungen, Streuung nicht lesbar; nur als Größenordnung im Erklärtext, nicht als Begründung eines Presets), Drèze/Hoch/Purk 1994 (Hinweis, kein Befund der Demo), Hübner/Kuhn 2012 (Lücke: Regalflächenmodelle lassen Substitution aus, Sortimentsmodelle die Fläche), Corstjens/Doyle 1981 und Bultez/Naert 1988 (Herkunft der Potenzform; keine Zahl), van Ryzin/Mahajan 1999, Talluri/van Ryzin 2004 und Berbeglia/Joret (unter MNL ohne Zusatzbedingung sind umsatzgeordnete Mengen optimal; mit Obergrenze nicht notwendig), Désir/Goyal/Zhang 2022 (allgemeine Gewichtsgrenze macht die Sortimentsaufgabe NP-schwer; die Demo bleibt mit kleiner ganzzahliger Fläche weit darunter). Die Dinkelbach-Wurzelsuche und der Mehrfachauswahl-Rucksack sind Lehrbuchverfahren (aus dem Gedächtnis umgesetzt, gegen Aufzählung und CP-SAT geprüft). Kein Literaturwert wird als Test oder Beleg verwendet.
+- **Literatur:** K. Train, *Discrete Choice Methods with Simulation*, 2. Aufl. 2009, Kap. 3 (Logit, proportionale Substitution); G. Berbeglia und G. Joret, [arXiv 1606.01371](https://arxiv.org/abs/1606.01371) (dort nach Talluri und van Ryzin: unter MNL ohne Zusatzbedingung sind umsatzgeordnete Sortimente optimal; nach Rusmevichientong u. a.: mit Höchstzahl an Artikeln nicht immer); D. Dadush u. a., [arXiv 2004.08634](https://arxiv.org/abs/2004.08634) (die Wurzelsuche nach Dinkelbach als diskretes Newton-Verfahren). Dinkelbach-Wurzelsuche und Mehrfachauswahl-Rucksack sind hier selbst umgesetzt und gegen Aufzählung und CP-SAT geprüft. Kein Literaturwert wird als Test oder Beleg verwendet.
 - **Urheberschaft:** Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; die Prüfung ist automatisiert (Tests, Orakel) mit Stichproben.
 
 ## Tests

@@ -39,8 +39,8 @@ Lokal gebaut nach `handel-planung\AUFTRAG-BAU.md` und `PLAN-sortiment.md` (Blöc
 9. **`verdict_fehler`** griff für Geschmacksgruppen unnötig auf `rows["separabel"]` zu; geändert auf `.get` (während der Tests gefunden, kein Verhaltensunterschied in der App).
 
 ## Unsicher oder offen
-- **Browser-Check, Linux-/Docker-Check, Deploy, Repo in `sebastianhanisch-net`:** nicht gemacht. Die README nennt die Live-Adresse `sebastianhanisch-sortimentswahl-demo` (noch nicht erreichbar).
-- **Quellen nur auf Abstract-Stand** (Plan-Stufen K/S/G); keine im Original gelesen; kein Literaturwert in Tests oder Verdikten. `claim_review.py` (Aussagenprüfung) und die Erklärseite stehen aus (Standardablauf WEBSITE-PLAYBOOK §2a).
+- **Deploy, Repo, Linux** (Stand 2026-12-26): Das Repo liegt in `sebastianhanisch-net`, die CI (ubuntu-latest) ist mit allen 209 Tests durchgelaufen, die Live-Adresse `sebastianhanisch-sortimentswahl-demo` lädt im Browser. Die vollständige Neurechnung der Tabellen (`--check`) lief nur unter Windows.
+- **Quellen** (Stand 2026-12-25): README und App nennen nur noch gelesene Arbeiten (Train Kap. 3, Berbeglia/Joret, Dadush u. a.); die übrigen Verweise des Plans sind gestrichen. Kein Literaturwert in Tests oder Verdikten. `claim_review.py` (Aussagenprüfung) und die Erklärseite stehen aus (Standardablauf WEBSITE-PLAYBOOK §2a).
 - **Neue Zufallsströme:** die Vormessungszahlen des Plans sind Anker, nicht bitgleich reproduzierbar; alle Zahlen in App und README stammen aus den gefrorenen Dateien dieser Demo.
 - **Sweep-Spanne im Hauptraster:** die Spanne der Zeilenmittel enthält Stichprobenrauschen (Standardfehler 0,2 bis 0,6 Punkte); die App sagt es.
 - **Zweite Zähleinheit** (Anteil des liegen gebliebenen Zuwachses) nur an H3 und als Zusatzzeile der Live-Rechnung, nicht im Raster gemessen.
@@ -69,7 +69,7 @@ Unabhängige Prüfung (`handel-planung/aussagenpruefung/aussagen_P1.json`): Zahl
 - **Tests:** 14 neue Tests in `tests/test_claims.py`, je einer für die korrigierte Form (Zählung aus den gefrorenen Tabellen oder eigener Kleinrechnung, nicht nur Wortlaut). Stand: **209 Tests, alle grün**, 46,5 s (ein Rechenkern, Rechner unter Last); README-Zahl mit `readme_test_counts.py check` abgeglichen (ok); `text_lint.py --strict` und `readme_links.py --offline` ohne Treffer.
 
 **Nicht übernommen:**
-- Quellenzeile der README (Corstjens/Doyle, Bultez/Naert, Berbeglia/Joret; „Herkunft der Potenzform“, Zuordnung des MNL-Satzes): die Quellen wurden nicht eingesehen, also keine Änderung; offen für die Quellenprüfung.
+- Quellenzeile der README: war zum Zeitpunkt der Aussagenprüfung ungeprüft; am 2026-12-25 auf die gelesenen Arbeiten beschränkt (siehe oben).
 - Satz in `verdict_greedy` („nicht beweisbar exakt“, vom Bericht als „belegt“, sogar zu schwach, geführt): unverändert.
 - Keine Laufzeit-Prüfung als Test (hardware- und lastabhängig, würde flackern).
 - „Alle Abweichungen stehen in BAUSTAND.md“ (belegt): unverändert.
