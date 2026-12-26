@@ -35,6 +35,17 @@ with st.container(key="kopf"):
     st.title("🧩 Sortiment und Regalfläche: Was kostet es, die Ausweichkäufe zu übersehen?")
 st.markdown(T.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/regal-und-ausweichkauf-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Im Regal ist der Platz knapp. Fehlt ein Artikel, gehen manche Kundinnen ohne ihn, andere nehmen stattdessen einen anderen. Diesen **Ausweichkauf** übersieht eine Planung, die jeden Artikel für sich betrachtet: Sie zählt, was er selbst verkauft, aber nicht, was er den anderen wegnimmt. Die Demo vergleicht diese Planung und einfache Faustregeln mit der besten Lösung im Modell. Sie zeigt, wann das Übersehen Geld kostet und wann fast nichts. Die Filiale, die Artikel und alle Zahlen sind erfunden; über einen echten Laden sagt sie nichts aus.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/regal-und-ausweichkauf-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
 P.load_permalink_settings()
@@ -134,6 +145,27 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
             st.caption("Die Simulation steht im Reiter „Sortiment und Kannibalisierung“ zur Verfügung (sie braucht eine Instanz mit Kundenwahl).")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/regal-und-ausweichkauf-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Artikel mit Margen $m_j$ und Attraktivitäten $V_j(s)$, ein Nichtkauf-Gewicht $v_0$ und $S$ Facings. Gesucht ist die Zahl der Facings $s_j$ je Artikel, die den erwarteten Deckungsbeitrag je Besuch $\Pi(s)$ maximiert.
+
+| Symbol | Bedeutung |
+|---|---|
+| $j$ | Artikel |
+| $s_j$ | Facings (Regalplätze nebeneinander) von Artikel $j$; $0$ heißt ausgelistet |
+| $S$, $u$ | Facings insgesamt und höchstens je Artikel |
+| $V_j(s)$ | Attraktivität von Artikel $j$ bei $s$ Facings |
+| $v_0$ | Gewicht des Nichtkaufs |
+| $p_j$ | Wahrscheinlichkeit, dass ein Besuch Artikel $j$ kauft |
+| $m_j$ | Marge je Stück |
+| $\Pi(s)$ | erwarteter Deckungsbeitrag je Besuch |
+| $\lambda$ | Hilfsgröße der Wurzelsuche nach Dinkelbach |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/regal-und-ausweichkauf-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATH_READING_AID)
     st.markdown(T.MATH_FLAECHE)
     st.markdown(T.MATH_SORTIMENT)
